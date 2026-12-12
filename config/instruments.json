@@ -1,0 +1,77 @@
+{
+  "groups": [
+    {
+      "id": "equities",
+      "name": "Equities",
+      "items": [
+        { "id": "SPX", "name": "S&P 500", "source": "yahoo", "symbol": "^GSPC", "unit": "price", "dp": 2 },
+        { "id": "NASDAQ", "name": "Nasdaq Composite", "source": "yahoo", "symbol": "^IXIC", "unit": "price", "dp": 2 },
+        { "id": "DJIA", "name": "Dow Jones Industrial Average", "source": "yahoo", "symbol": "^DJI", "unit": "price", "dp": 2 },
+        { "id": "RUT", "name": "Russell 2000", "source": "yahoo", "symbol": "^RUT", "unit": "price", "dp": 2 },
+        { "id": "STOXX600", "name": "STOXX Europe 600", "source": "yahoo", "symbol": "^STOXX", "unit": "price", "dp": 2 },
+        { "id": "FTSE", "name": "FTSE 100", "source": "yahoo", "symbol": "^FTSE", "unit": "price", "dp": 2 },
+        { "id": "DAX", "name": "DAX", "source": "yahoo", "symbol": "^GDAXI", "unit": "price", "dp": 2 },
+        { "id": "N225", "name": "Nikkei 225", "source": "yahoo", "symbol": "^N225", "unit": "price", "dp": 2 },
+        { "id": "HSI", "name": "Hang Seng", "source": "yahoo", "symbol": "^HSI", "unit": "price", "dp": 2 },
+        { "id": "EEM", "name": "MSCI Emerging Markets", "note": "EEM ETF proxy", "source": "yahoo", "symbol": "EEM", "unit": "price", "dp": 2 },
+        { "id": "VIX", "name": "VIX", "note": "change in points", "source": "yahoo", "symbol": "^VIX", "unit": "points", "dp": 2 }
+      ]
+    },
+    {
+      "id": "fixedincome",
+      "name": "Fixed income",
+      "items": [
+        { "id": "UST3M", "name": "US Treasury 3M", "source": "treasury", "symbol": "3 Mo", "unit": "yield", "dp": 2 },
+        { "id": "UST2Y", "name": "US Treasury 2Y", "source": "treasury", "symbol": "2 Yr", "unit": "yield", "dp": 2 },
+        { "id": "UST5Y", "name": "US Treasury 5Y", "source": "treasury", "symbol": "5 Yr", "unit": "yield", "dp": 2 },
+        { "id": "UST10Y", "name": "US Treasury 10Y", "source": "treasury", "symbol": "10 Yr", "unit": "yield", "dp": 2 },
+        { "id": "UST30Y", "name": "US Treasury 30Y", "source": "treasury", "symbol": "30 Yr", "unit": "yield", "dp": 2 },
+        { "id": "S2S10S", "name": "2s10s spread", "source": "treasury", "symbol": "10 Yr-2 Yr", "unit": "bp", "dp": 0 },
+        { "id": "S3M10Y", "name": "3M10Y spread", "source": "treasury", "symbol": "10 Yr-3 Mo", "unit": "bp", "dp": 0 },
+        { "id": "IGOAS", "name": "US IG option-adjusted spread", "source": "fred", "symbol": "BAMLC0A0CM", "unit": "bp", "dp": 0 },
+        { "id": "HYOAS", "name": "US HY option-adjusted spread", "source": "fred", "symbol": "BAMLH0A0HYM2", "unit": "bp", "dp": 0 },
+        { "id": "AGG", "name": "US aggregate bonds", "note": "AGG ETF", "source": "yahoo", "symbol": "AGG", "unit": "price", "dp": 2 },
+        { "id": "LQD", "name": "US investment grade", "note": "LQD ETF", "source": "yahoo", "symbol": "LQD", "unit": "price", "dp": 2 },
+        { "id": "HYG", "name": "US high yield", "note": "HYG ETF", "source": "yahoo", "symbol": "HYG", "unit": "price", "dp": 2 },
+        { "id": "TLT", "name": "US Treasuries 20Y+", "note": "TLT ETF", "source": "yahoo", "symbol": "TLT", "unit": "price", "dp": 2 }
+      ]
+    },
+    {
+      "id": "commodities",
+      "name": "Commodities",
+      "items": [
+        { "id": "WTI", "name": "WTI crude", "note": "$/bbl", "source": "yahoo", "symbol": "CL=F", "unit": "price", "dp": 2 },
+        { "id": "BRENT", "name": "Brent crude", "note": "$/bbl", "source": "yahoo", "symbol": "BZ=F", "unit": "price", "dp": 2 },
+        { "id": "NATGAS", "name": "Natural gas", "note": "$/MMBtu", "source": "yahoo", "symbol": "NG=F", "unit": "price", "dp": 3 },
+        { "id": "GOLD", "name": "Gold", "note": "$/oz", "source": "yahoo", "symbol": "GC=F", "unit": "price", "dp": 2 },
+        { "id": "SILVER", "name": "Silver", "note": "$/oz", "source": "yahoo", "symbol": "SI=F", "unit": "price", "dp": 2 },
+        { "id": "COPPER", "name": "Copper", "note": "$/lb", "source": "yahoo", "symbol": "HG=F", "unit": "price", "dp": 3 },
+        { "id": "CORN", "name": "Corn", "note": "c/bu", "source": "yahoo", "symbol": "ZC=F", "unit": "price", "dp": 2 },
+        { "id": "WHEAT", "name": "Wheat", "note": "c/bu", "source": "yahoo", "symbol": "ZW=F", "unit": "price", "dp": 2 }
+      ]
+    },
+    {
+      "id": "currencies",
+      "name": "Currencies",
+      "items": [
+        { "id": "DXY", "name": "US Dollar Index (DXY)", "source": "yahoo", "symbol": "DX-Y.NYB", "unit": "price", "dp": 2 },
+        { "id": "EURUSD", "name": "EUR/USD", "source": "yahoo", "symbol": "EURUSD=X", "unit": "price", "dp": 4 },
+        { "id": "GBPUSD", "name": "GBP/USD", "source": "yahoo", "symbol": "GBPUSD=X", "unit": "price", "dp": 4 },
+        { "id": "USDJPY", "name": "USD/JPY", "source": "yahoo", "symbol": "JPY=X", "unit": "price", "dp": 2 },
+        { "id": "USDCNY", "name": "USD/CNY", "source": "yahoo", "symbol": "CNY=X", "unit": "price", "dp": 4 },
+        { "id": "USDCHF", "name": "USD/CHF", "source": "yahoo", "symbol": "CHF=X", "unit": "price", "dp": 4 },
+        { "id": "USDCAD", "name": "USD/CAD", "source": "yahoo", "symbol": "CAD=X", "unit": "price", "dp": 4 },
+        { "id": "BTC", "name": "Bitcoin", "sub": "Digital assets", "source": "yahoo", "symbol": "BTC-USD", "unit": "price", "dp": 0, "weekends": true }
+      ]
+    }
+  ],
+  "curveTenors": ["1 Mo", "3 Mo", "6 Mo", "1 Yr", "2 Yr", "3 Yr", "5 Yr", "7 Yr", "10 Yr", "20 Yr", "30 Yr"],
+  "feeds": [
+    { "source": "WSJ", "topic": "Markets", "url": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain" },
+    { "source": "WSJ", "topic": "Economy", "url": "https://feeds.content.dowjones.io/public/rss/socialeconomyfeed" },
+    { "source": "WSJ", "topic": "Business", "url": "https://feeds.content.dowjones.io/public/rss/WSJcomUSBusiness" },
+    { "source": "FT", "topic": "Markets", "url": "https://www.ft.com/markets?format=rss" },
+    { "source": "FT", "topic": "Economy", "url": "https://www.ft.com/global-economy?format=rss" },
+    { "source": "FT", "topic": "Business", "url": "https://www.ft.com/companies?format=rss" }
+  ]
+}

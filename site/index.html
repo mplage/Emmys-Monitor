@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Market Dashboard</title>
+<meta name="description" content="Cross-asset market levels and changes, WSJ and FT headlines, and early-career finance programs.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231757ac'/%3E%3Cpath d='M6 22l7-8 5 4 8-10' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem('md-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <h1>Market Dashboard</h1>
+  <div class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" id="tab-markets" aria-controls="panel-markets" data-tab="markets">Markets</button>
+    <button role="tab" id="tab-headlines" aria-controls="panel-headlines" data-tab="headlines">Headlines</button>
+    <button role="tab" id="tab-careers" aria-controls="panel-careers" data-tab="careers">Careers</button>
+  </div>
+  <button id="theme" class="quiet" type="button">Theme: auto</button>
+</header>
+
+<main>
+  <section id="panel-markets" role="tabpanel" aria-labelledby="tab-markets" tabindex="-1" hidden>
+    <p class="meta" id="markets-meta"></p>
+    <div id="groups" class="groups"></div>
+    <div class="card" id="curve-card">
+      <div class="card-head">
+        <h2>US Treasury yield curve</h2>
+        <button type="button" class="quiet" id="curve-toggle" aria-pressed="false">Show table</button>
+      </div>
+      <div id="curve"></div>
+    </div>
+    <div class="notes">
+      <p><strong>How changes are calculated.</strong> Day is the latest value against the prior session's close. 5D is five trading sessions back. 30D and 90D are calendar days back, using the last close on or before that date. Each instrument uses its own trading calendar.</p>
+      <p><strong>Units.</strong> Prices, indices and currencies show percentage change. Yields and spreads show basis points. VIX shows points.</p>
+      <p><strong>Futures.</strong> Commodity histories follow the front-month contract, so contract rolls can affect longer changes. Near expiry, the quoted contract can differ from the front month, and the row says so.</p>
+    </div>
+  </section>
+
+  <section id="panel-headlines" role="tabpanel" aria-labelledby="tab-headlines" tabindex="-1" hidden>
+    <p class="meta" id="headlines-meta"></p>
+    <div class="filters">
+      <label>Search <input type="search" id="h-search" placeholder="Keyword"></label>
+      <label>Topic <select id="h-topic"><option value="">All topics</option><option>Markets</option><option>Economy</option><option>Business</option></select></label>
+      <label>View <select id="h-view"><option value="split">Side by side</option><option value="all">Combined</option></select></label>
+    </div>
+    <p class="sub">Links open the original article. Most need a WSJ or FT subscription.</p>
+    <div id="news"></div>
+  </section>
+
+  <section id="panel-careers" role="tabpanel" aria-labelledby="tab-careers" tabindex="-1" hidden>
+    <p class="meta" id="careers-meta"></p>
+    <div class="filters" id="c-filters">
+      <label>Search <input type="search" id="c-search" placeholder="Firm, role or keyword"></label>
+      <label>Firm type <select id="c-type"></select></label>
+      <label>Area <select id="c-area"></select></label>
+      <label>Location <select id="c-loc"></select></label>
+      <label>Status <select id="c-status"></select></label>
+      <label>My list <select id="c-mine"><option value="">Everything</option><option value="saved">Saved</option><option value="applied">Applied</option></select></label>
+      <label>Sort by <select id="c-sort"><option value="deadline">Deadline</option><option value="firm">Firm</option></select></label>
+      <label class="check"><input type="checkbox" id="c-rot"> Rotational only</label>
+    </div>
+    <p class="sub">Every entry was confirmed on the employer's own site on the date shown. Details change quickly, so check the official page before applying. Saved and applied marks stay in this browser only.</p>
+    <div id="jobs"></div>
+  </section>
+</main>
+
+<footer>
+  <p>For information only. Not investment advice. Values are delayed or end of day.</p>
+  <p>Sources: Yahoo Finance (equities, ETFs, commodities, currencies), US Department of the Treasury (yields), FRED (credit spreads, when connected), WSJ and FT public RSS feeds, employer career sites. Not affiliated with or endorsed by the WSJ, the FT or any listed employer.</p>
+</footer>
+
+<dialog id="chart" aria-labelledby="chart-title">
+  <div class="chart-head">
+    <div>
+      <h2 id="chart-title"></h2>
+      <p id="chart-sub" class="sub"></p>
+    </div>
+    <button type="button" id="chart-close" class="quiet" aria-label="Close chart">Close</button>
+  </div>
+  <div class="chart-bar">
+    <div class="seg" role="group" aria-label="Date range" id="ranges"></div>
+    <label>Compare <select id="compare"></select></label>
+    <span class="grow"></span>
+    <button type="button" id="chart-table" aria-pressed="false">Table</button>
+    <button type="button" id="chart-csv">Download CSV</button>
+    <button type="button" id="chart-png">Save PNG</button>
+  </div>
+  <div id="legend" class="legend"></div>
+  <div id="plot" class="plot"></div>
+</dialog>
+
+<noscript><p class="meta">This page needs JavaScript to show market data.</p></noscript>
+<script src="data/markets.js"></script>
+<script src="data/headlines.js"></script>
+<script src="data/careers.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

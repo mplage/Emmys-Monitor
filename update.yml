@@ -1,0 +1,57 @@
+name: Update dashboard
+
+on:
+  schedule:
+    # Times are UTC. GitHub can start scheduled runs late when it is busy.
+    - cron: '7,37 * * * 1-5'
+    - cron: '17 */6 * * 0,6'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dashboard
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # Windows, because the scripts were tested on Windows PowerShell 5.1.
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      # Carries the last good data forward, so a failed source shows old values marked as stale.
+      - uses: actions/cache@v6
+        with:
+          path: |
+            site/data
+            cache
+          key: data-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: data-
+      - name: Test calculations
+        shell: powershell
+        run: ./tests/run-tests.ps1
+      - name: Refresh data
+        shell: powershell
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: ./update.ps1
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
